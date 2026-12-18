@@ -22,6 +22,7 @@ _À compléter : commandes Podman (volume, conteneur, scripts SQL), `.env.local`
 
 Pour chaque fonctionnalité : « conforme » ou « écart constaté » (décrivez l'écart).
 
+
 | Fonctionnalité | Local | Production |
 |---|---|---|
 | F1 — Lister les excuses | OK | |
