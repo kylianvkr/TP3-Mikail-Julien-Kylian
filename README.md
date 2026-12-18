@@ -1,4 +1,3 @@
-# La boîte à excuses du dev
 
 TP3 Automatisation — BUT INFO 3. Suivez l'énoncé du TP.
 
@@ -8,29 +7,46 @@ TP3 Automatisation — BUT INFO 3. Suivez l'énoncé du TP.
 
 | Nom | Rôle |
 |---|---|
-| | |
+| GAUZERE | COOEQUIPIER |
+| TOK | COOEQUIPIER |
+| VOLKAERT | PROPRIETAIRE |
 
 ## Production
 
-URL : _à compléter_
+URL : https://tp-3-mikail-julien-kylian-jade.vercel.app
 
 ## Lancer le projet en local
 
-_À compléter : commandes Podman (volume, conteneur, scripts SQL), `.env.local`, `npm install`, `npm run dev`._
+podman volume create excuses-data
+
+podman run -d \
+  --name excuses-db \
+  -e POSTGRES_USER=excuses \
+  -e POSTGRES_PASSWORD=excuses \
+  -e POSTGRES_DB=excuses \
+  -v excuses-data:/var/lib/postgresql/data \
+  -p 5432:5432 \
+  docker.io/library/postgres:16
+  
+podman exec -i excuses-db psql -U excuses -d excuses < db/schema.sql
+podman exec -i excuses-db psql -U excuses -d excuses < db/seed.sql
+
+npm install
+
+npm run dev
 
 ## Tests à la main
 
 Pour chaque fonctionnalité : « conforme » ou « écart constaté » (décrivez l'écart).
 
-
 | Fonctionnalité | Local | Production |
 |---|---|---|
-| F1 — Lister les excuses | OK | |
-| F2 — Ajouter une excuse | OK | |
-| F3 — Voter | OK | |
-| F5 — Dégainer une excuse | OK | |
-| F6 — Filtrer par catégorie | OK | |
-| F7 — Point de santé | | |
+| F1 — Lister les excuses | OK | OK |
+| F2 — Ajouter une excuse | OK | OK |
+| F3 — Voter | OK | OK |
+| F5 — Dégainer une excuse | OK | OK |
+| F6 — Filtrer par catégorie | OK | OK |
+| F7 — Point de santé | OK | OK |
 
 ## Réponses aux questions de la partie 1
 
@@ -40,4 +56,4 @@ Pour chaque fonctionnalité : « conforme » ou « écart constaté » (décrive
 
 ## Capture : fusion bloquée par la CI
 
-_À compléter._
+https://github.com/kylianvkr/TP3-Mikail-Julien-Kylian/pull/3
