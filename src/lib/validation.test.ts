@@ -26,7 +26,7 @@ describe("validateExcuse", () => {
 
   it("compte les caractères sans les espaces de début et de fin", () => {
     // Un texte qui n'atteint 10 caractères qu'avec ses espaces
-    const result = validateExcuse({ texte: "abc         d   e", categorie: "PROD" });
+    const result = validateExcuse({ texte: "            abcde         ", categorie: "PROD" });
     expect(result).toMatchObject({ ok: false });
   });
 
