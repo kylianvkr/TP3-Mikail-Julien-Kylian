@@ -1,0 +1,23 @@
+
+
+name: CI
+
+on:
+  pull_request:
+    branches: [???]
+  push:
+    branches: [???]
+
+jobs:
+  ci:
+    runs-on: ???
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ???
+          cache: npm
+      - run: ???
+      - run: ???
+      - run: ???
+      - run: ???
